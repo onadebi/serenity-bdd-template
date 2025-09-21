@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.2.34'
+}
+
+group = 'org.onax'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    maven {
+        url "https://plugins.gradle.org/m2/"
+    }
+}
+
+def serenityVersion = '4.2.34'
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    testImplementation "net.serenity-bdd:serenity-core:$serenityVersion"
+//    testImplementation "net.serenity-bdd:serenity-junit5:$serenityVersion"
+    testImplementation "net.serenity-bdd:serenity-rest-assured:$serenityVersion"
+    testImplementation "net.serenity-bdd:serenity-cucumber:$serenityVersion"
+    testImplementation "net.serenity-bdd:serenity-screenplay-webdriver:$serenityVersion"
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.11.0'
+    testImplementation 'org.assertj:assertj-core:3.26.3'
+
+    testImplementation "net.serenity-bdd:serenity-junit:$serenityVersion"
+    testImplementation("net.serenity-bdd:serenity-junit5:4.2.34") // Use appropriate version
+    testImplementation "net.serenity-bdd:serenity-screenplay:$serenityVersion"
+    testImplementation "net.serenity-bdd:serenity-ensure:$serenityVersion"
+    implementation 'ch.qos.logback:logback-classic:1.2.11'
+    testImplementation 'org.junit.vintage:junit-vintage-engine:5.11.0'
+    testImplementation "net.serenity-bdd:serenity-gradle-plugin:$serenityVersion"
+    testImplementation "net.serenity-bdd:serenity-single-page-report:$serenityVersion"
+
+}
+
+test {
+    useJUnitPlatform()
+}
+
+serenity {
+    outputDirectory = file("target/site/serenity")
+    reports = ["single-page-html"]
+}
+
+tasks.withType(Test) {
+    systemProperties = System.properties
+}
+
+test.finalizedBy(aggregate)
